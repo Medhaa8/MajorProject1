@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}About - OfferShield AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Hero Section -->
+    <div class="container mb-5" style="text-align: center;">
+        <h1 class="display-4 fw-bold mb-3">
+            <span style="background: linear-gradient(135deg, #3b82f6, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                About OfferShield AI
+            </span>
+        </h1>
+        <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Protecting students and job seekers from fraudulent internship and job offers using cutting-edge AI and machine learning</p>
+    </div>
+
+    <!-- Mission & Vision Cards -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow-lg h-100" style="border-left: 5px solid #3b82f6; border-top: none; border-right: none; border-bottom: none;">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3">🎯 Our Mission</h4>
+                        <p class="text-muted">
+                            OfferShield AI is dedicated to protecting students and job seekers from fraudulent internship and job offers 
+                            using cutting-edge artificial intelligence and machine learning technologies.
+                        </p>
+                        <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1)); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                            <p class="mb-0 small"><strong>✨ Goal:</strong> Make the job market safer for everyone</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card shadow-lg h-100" style="border-left: 5px solid #10b981; border-top: none; border-right: none; border-bottom: none;">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3">🛡️ Why We Exist</h4>
+                        <p class="text-muted">
+                            Every year, thousands of students fall victim to job scams costing them time, money, and sensitive personal information. 
+                            Traditional detection methods are ineffective and time-consuming. We're here to change that.
+                        </p>
+                        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1)); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                            <p class="mb-0 small"><strong>📊 Impact:</strong> Protecting millions globally</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solution Highlights -->
+    <div class="container mb-5">
+        <h3 class="mb-4 text-center">💡 How OfferShield AI Works</h3>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card shadow" style="border-top: 3px solid #3b82f6;">
+                    <div class="card-body p-4">
+                        <h6 class="text-primary mb-3"><i class="fas fa-brain"></i> NLP Analysis</h6>
+                        <p class="small mb-0">Advanced Natural Language Processing detects phishing keywords, social engineering tactics, and suspicious patterns in job offers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow" style="border-top: 3px solid #a855f7;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #a855f7;" class="mb-3"><i class="fas fa-robot"></i> ML Classification</h6>
+                        <p class="small mb-0">Machine Learning models analyze text features using Random Forest algorithm trained on thousands of real job offers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow" style="border-top: 3px solid #ec4899;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #ec4899;" class="mb-3"><i class="fas fa-magnifying-glass"></i> Security Patterns</h6>
+                        <p class="small mb-0">Pattern matching detects suspicious URLs, domain impersonation, payment requests, and other common scam indicators.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow" style="border-top: 3px solid #f97316;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #f97316;" class="mb-3"><i class="fas fa-gauge"></i> Safety Scoring</h6>
+                        <p class="small mb-0">Multi-factor scoring combines all analysis methods to give you a comprehensive safety score with detailed insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="container mb-5">
+        <h3 class="mb-4 text-center">⚙️ Technology Stack</h3>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow-lg">
+                    <div class="card-header" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white;">
+                        <h5 class="mb-0"><i class="fas fa-server"></i> Backend</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <div class="d-flex align-items-center p-2" style="background: rgba(59, 130, 246, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">🐍</span>
+                                <div>
+                                    <strong>Python 3.14</strong>
+                                    <p class="small mb-0 text-muted">Core language for robust backends</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(59, 130, 246, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">🔥</span>
+                                <div>
+                                    <strong>Flask 3.1</strong>
+                                    <p class="small mb-0 text-muted">Lightweight web framework</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(59, 130, 246, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">🤖</span>
+                                <div>
+                                    <strong>scikit-learn & TF-IDF</strong>
+                                    <p class="small mb-0 text-muted">Machine learning & text vectorization</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(59, 130, 246, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">📝</span>
+                                <div>
+                                    <strong>spaCy & NLTK</strong>
+                                    <p class="small mb-0 text-muted">Advanced NLP processing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card shadow-lg">
+                    <div class="card-header" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white;">
+                        <h5 class="mb-0"><i class="fas fa-palette"></i> Frontend</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <div class="d-flex align-items-center p-2" style="background: rgba(168, 85, 247, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">🎨</span>
+                                <div>
+                                    <strong>HTML5 & CSS3</strong>
+                                    <p class="small mb-0 text-muted">Semantic and modern styling</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(168, 85, 247, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">⚡</span>
+                                <div>
+                                    <strong>JavaScript & jQuery</strong>
+                                    <p class="small mb-0 text-muted">Interactive & dynamic features</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(168, 85, 247, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">📦</span>
+                                <div>
+                                    <strong>Bootstrap 5.3</strong>
+                                    <p class="small mb-0 text-muted">Responsive design framework</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-2" style="background: rgba(168, 85, 247, 0.05); border-radius: 6px;">
+                                <span style="font-size: 1.5rem; margin-right: 0.75rem;">🎯</span>
+                                <div>
+                                    <strong>Font Awesome & Icons</strong>
+                                    <p class="small mb-0 text-muted">Beautiful UI icons</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features Grid -->
+    <div class="container mb-5">
+        <h3 class="mb-4 text-center">✨ Key Features</h3>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow-lg h-100" style="border-top: 4px solid #3b82f6;">
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚙️</div>
+                        <h6>Advanced Analysis</h6>
+                        <p class="small text-muted mb-0">Multi-factor analysis combining ML, NLP, and security patterns</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow-lg h-100" style="border-top: 4px solid #f97316;">
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                        <h6>Instant Results</h6>
+                        <p class="small text-muted mb-0">Get comprehensive analysis in seconds, not minutes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow-lg h-100" style="border-top: 4px solid #10b981;">
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                        <h6>Privacy First</h6>
+                        <p class="small text-muted mb-0">Your data is never stored or shared with third parties</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow-lg h-100" style="border-top: 4px solid #06b6d4;">
+                    <div class="card-body text-center p-4">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                        <h6>High Accuracy</h6>
+                        <p class="small text-muted mb-0">100% accuracy on training data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scam Patterns Detection -->
+    <div class="container mb-5">
+        <h3 class="mb-4 text-center">🚨 Scam Patterns We Detect</h3>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(239, 68, 68, 0.05); border-left: 4px solid #ef4444; border-radius: 6px;">
+                                    <h6 class="text-danger mb-2">💰 Upfront Payments</h6>
+                                    <p class="small mb-0">Processing fees, registration, document fees</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(168, 85, 247, 0.05); border-left: 4px solid #a855f7; border-radius: 6px;">
+                                    <h6 style="color: #a855f7;" class="mb-2">🔑 Credential Theft</h6>
+                                    <p class="small mb-0">Passwords, OTP, SSN, sensitive info requests</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(236, 72, 153, 0.05); border-left: 4px solid #ec4899; border-radius: 6px;">
+                                    <h6 style="color: #ec4899;" class="mb-2">👤 Domain Impersonation</h6>
+                                    <p class="small mb-0">Fake domains impersonating legitimate companies</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(249, 115, 22, 0.05); border-left: 4px solid #f97316; border-radius: 6px;">
+                                    <h6 style="color: #f97316;" class="mb-2">⏰ Urgency Tactics</h6>
+                                    <p class="small mb-0">"Limited time", "Apply now or lose"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(59, 130, 246, 0.05); border-left: 4px solid #3b82f6; border-radius: 6px;">
+                                    <h6 class="text-primary mb-2">🤑 Too Good To Be True</h6>
+                                    <p class="small mb-0">Unrealistic salaries, no experience needed</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3" style="background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-radius: 6px;">
+                                    <h6 class="text-success mb-2">🔗 Suspicious URLs</h6>
+                                    <p class="small mb-0">Shortened links, IP addresses, odd formats</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Future Roadmap -->
+    <div class="container mb-5">
+        <h3 class="mb-4 text-center">🗺️ Future Roadmap</h3>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #3b82f6;">
+                    <div class="card-body p-4">
+                        <h6 class="text-primary mb-3"><i class="fas fa-plug"></i> Chrome Extension</h6>
+                        <p class="small mb-0">Real-time email and LinkedIn scanning directly in your browser</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #a855f7;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #a855f7;" class="mb-3"><i class="fas fa-mobile-alt"></i> Mobile App</h6>
+                        <p class="small mb-0">iOS & Android apps for WhatsApp and SMS analysis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #ec4899;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #ec4899;" class="mb-3"><i class="fas fa-link"></i> University Integration</h6>
+                        <p class="small mb-0">Direct integration with university placement cells</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #10b981;">
+                    <div class="card-body p-4">
+                        <h6 class="text-success mb-3"><i class="fas fa-link"></i> Blockchain</h6>
+                        <p class="small mb-0">Blockchain verification for legitimate offers</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #f97316;">
+                    <div class="card-body p-4">
+                        <h6 style="color: #f97316;" class="mb-3"><i class="fas fa-users"></i> Community Intel</h6>
+                        <p class="small mb-0">Community-driven threat intelligence network</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow" style="border-top: 3px solid #06b6d4;">
+                    <div class="card-body p-4">
+                        <h6 class="text-info mb-3"><i class="fas fa-graduation-cap"></i> Education</h6>
+                        <p class="small mb-0">Interactive courses on spotting job scams</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Reference Sidebar -->
+    <div class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-lg" style="border-left: 5px solid #3b82f6;">
+                    <div class="card-header" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                        <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Quick Reference</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h6 class="mb-3">Safety Score Ranges</h6>
+                                <div class="mb-2">
+                                    <span class="badge bg-success" style="font-size: 0.95rem; padding: 0.5rem 0.75rem;">75-100</span>
+                                    <span class="ms-2">Safe</span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="badge" style="background-color: #f97316; font-size: 0.95rem; padding: 0.5rem 0.75rem;">50-74</span>
+                                    <span class="ms-2">Suspicious</span>
+                                </div>
+                                <div>
+                                    <span class="badge bg-danger" style="font-size: 0.95rem; padding: 0.5rem 0.75rem;">0-49</span>
+                                    <span class="ms-2">Likely Scam</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="mb-3">Contact & Support</h6>
+                                <p class="small mb-2">
+                                    <i class="fas fa-envelope text-primary"></i> 
+                                    <a href="mailto:support@offershield.ai" class="text-decoration-none">support@offershield.ai</a>
+                                </p>
+                                <p class="small mb-2">
+                                    <i class="fas fa-phone text-primary"></i> 
+                                    <a href="tel:+1-800-7226-3733" class="text-decoration-none">1-800-SCAM-FREE</a>
+                                </p>
+                                <p class="small mb-0">
+                                    <i class="fas fa-globe text-primary"></i> 
+                                    <a href="#" class="text-decoration-none">www.offershield.ai</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Send Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

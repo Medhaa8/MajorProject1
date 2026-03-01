@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - OfferShield AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5" style="min-height: 100vh; background: linear-gradient(135deg, #0f172a, #1e293b);">
+    <!-- Login Section -->
+    <div id="adminLoginSection">
+        <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+            <div class="col-md-5 col-lg-4">
+                <!-- Logo/Brand -->
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold mb-2">
+                        <span style="background: linear-gradient(135deg, #3b82f6, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            🛡️ OfferShield
+                        </span>
+                    </h2>
+                    <p class="text-muted">Security Administration Portal</p>
+                </div>
+
+                <!-- Login Card -->
+                <div class="card shadow-lg" style="backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div class="card-header" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); border: none; padding: 2rem 0;">
+                        <h4 class="mb-0 text-white text-center"><i class="fas fa-lock"></i> Admin Access</h4>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <!-- Security Warning -->
+                        <div class="alert shadow-sm" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(239, 68, 68, 0.1)); border-left: 4px solid #f97316; border-top: none; border-right: none; border-bottom: none;">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt"></i> This area is restricted. Only authorized administrators can access.
+                            </small>
+                        </div>
+
+                        <form id="adminLoginForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-500" for="adminPassword">Admin Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text" style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);">
+                                        <i class="fas fa-key text-primary"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="adminPassword" required 
+                                           placeholder="Enter admin password"
+                                           style="background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.3); color: white;">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-lg w-100 fw-bold" 
+                                    style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; border: none;">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                        </form>
+
+                        <!-- Footer Text -->
+                        <p class="text-center text-muted small mt-4 mb-0">
+                            <i class="fas fa-info-circle"></i> Need help? Contact technical support @ support@offershield.ai
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="alert mt-4 shadow-sm" style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; border-top: none; border-right: none; border-bottom: none;">
+                    <small class="text-muted">
+                        <i class="fas fa-lock"></i> <strong>Secure Connection:</strong> This session is encrypted. Do not share your credentials.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="adminDashboardSection" style="display: none;">
+        <div class="container py-5">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <span style="background: linear-gradient(135deg, #3b82f6, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            📊 Admin Dashboard
+                        </span>
+                    </h2>
+                    <p class="text-muted">System monitoring & analytics</p>
+                </div>
+                <button class="btn btn-danger" id="logoutBtn" style="padding: 0.75rem 1.5rem;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-lg h-100" style="border-top: 4px solid #3b82f6;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">Total Scans</h6>
+                                    <h2 class="mb-0 fw-bold" id="adminTotalScans">0</h2>
+                                </div>
+                                <div style="font-size: 2.5rem; opacity: 0.2;">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">All analyzed offers</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-lg h-100" style="border-top: 4px solid #ef4444;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">Scams Detected</h6>
+                                    <h2 class="mb-0 fw-bold text-danger" id="adminFakeCount">0</h2>
+                                </div>
+                                <div style="font-size: 2.5rem; opacity: 0.2; color: #ef4444;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Likely scam offers</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-lg h-100" style="border-top: 4px solid #f97316;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">Suspicious</h6>
+                                    <h2 class="mb-0 fw-bold" id="adminSuspiciousCount" style="color: #f97316;">0</h2>
+                                </div>
+                                <div style="font-size: 2.5rem; opacity: 0.2; color: #f97316;">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Offers with warnings</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card shadow-lg h-100" style="border-top: 4px solid #06b6d4;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem; letter-spacing: 1px;">Detection Rate</h6>
+                                    <h2 class="mb-0 fw-bold" id="adminDetectionRate" style="color: #06b6d4;">0%</h2>
+                                </div>
+                                <div style="font-size: 2.5rem; opacity: 0.2; color: #06b6d4;">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">Fake + Suspicious</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status & Model Status -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="card shadow-lg">
+                        <div class="card-header" style="background: linear-gradient(135deg, #0f172a, #1e293b); border-bottom: 2px solid #3b82f6;">
+                            <h5 class="mb-0"><i class="fas fa-robot"></i> Model Status</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="small text-muted mb-0">AI Detection Model</p>
+                                    <h6 class="mt-2 mb-0">Random Forest Classifier</h6>
+                                </div>
+                                <div id="modelStatus">
+                                    <span class="badge bg-warning" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                                        <i class="fas fa-spinner fa-spin"></i> Checking...
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card shadow-lg">
+                        <div class="card-header" style="background: linear-gradient(135deg, #0f172a, #1e293b); border-bottom: 2px solid #10b981;">
+                            <h5 class="mb-0"><i class="fas fa-server"></i> Server Status</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="small text-muted mb-0">Backend API Server</p>
+                                    <h6 class="mt-2 mb-0">Flask 3.1 Application</h6>
+                                </div>
+                                <div>
+                                    <span class="badge bg-success" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;">
+                                        <i class="fas fa-circle"></i> Online
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="card shadow-lg">
+                <div class="card-header" style="background: linear-gradient(135deg, #0f172a, #1e293b); border-bottom: 2px solid #3b82f6;">
+                    <h5 class="mb-0"><i class="fas fa-flag"></i> Recent Scam Reports</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #334155;">
+                                    <th style="color: #cbd5e1; text-transform: uppercase; font-size: 0.85rem;">📅 Date</th>
+                                    <th style="color: #cbd5e1; text-transform: uppercase; font-size: 0.85rem;">🏢 Company</th>
+                                    <th style="color: #cbd5e1; text-transform: uppercase; font-size: 0.85rem;">📌 Type</th>
+                                    <th style="color: #cbd5e1; text-transform: uppercase; font-size: 0.85rem;">⚠️ Severity</th>
+                                    <th style="color: #cbd5e1; text-transform: uppercase; font-size: 0.85rem;">✓ Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="fas fa-inbox" style="font-size: 1.5rem; opacity: 0.3;"></i>
+                                        <p class="mb-0 mt-2">No reports yet</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Admin Login
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const password = document.getElementById('adminPassword').value;
+        
+        fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: password })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('adminLoginSection').style.display = 'none';
+                document.getElementById('adminDashboardSection').style.display = 'block';
+                loadAdminStats();
+            } else {
+                alert('Invalid password');
+                document.getElementById('adminPassword').value = '';
+            }
+        })
+        .catch(err => {
+            alert('Error during login. Please try again.');
+            console.error(err);
+        });
+    });
+
+    // Admin Logout
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        fetch('/api/admin/logout', { method: 'POST' })
+        .then(() => {
+            document.getElementById('adminDashboardSection').style.display = 'none';
+            document.getElementById('adminLoginSection').style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+        });
+    });
+
+    // Load Admin Stats
+    function loadAdminStats() {
+        fetch('/api/admin/stats')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('adminTotalScans').textContent = data.total_scans;
+                document.getElementById('adminFakeCount').textContent = data.fake_detected;
+                document.getElementById('adminSuspiciousCount').textContent = data.suspicious_detected;
+                document.getElementById('adminDetectionRate').textContent = data.detection_rate + '%';
+                
+                // Update model status
+                const modelStatusEl = document.getElementById('modelStatus');
+                if (data.model_loaded) {
+                    modelStatusEl.innerHTML = '<span class="badge bg-success" style="padding: 0.5rem 0.75rem; font-size: 0.9rem;"><i class="fas fa-check-circle"></i> Loaded</span>';
+                }
+            }
+        })
+        .catch(err => console.error('Error loading stats:', err));
+    }
+
+    // Periodically refresh stats
+    setInterval(loadAdminStats, 30000);
+</script>
+{% endblock %}

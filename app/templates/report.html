@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Report Scam - OfferShield AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="mb-5 text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <span style="background: linear-gradient(135deg, #ef4444, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    🚨 Report a Scam
+                </span>
+            </h1>
+            <p class="lead text-muted">Help us track emerging scam patterns and protect millions of job seekers</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Info Alert -->
+                <div class="alert shadow-lg mb-4" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1)); border-left: 4px solid #3b82f6; border-top: none; border-right: none; border-bottom: none;">
+                    <div class="d-flex">
+                        <div style="font-size: 1.5rem; margin-right: 1rem;">ℹ️</div>
+                        <div>
+                            <strong>Why Report?</strong> Your report helps us track emerging scam patterns and improve our detection algorithms. 
+                            All reports are confidential and securely stored. We use this data to protect more students like you.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Form Card -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header" style="background: linear-gradient(135deg, #ef4444, #f97316); color: white;">
+                        <h5 class="mb-0"><i class="fas fa-flag"></i> Report Details</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="reportForm">
+                            <!-- Personal Info Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3" style="color: #334155;">👤 Your Information</h6>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label fw-500">Your Email <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" name="reporter_email" required
+                                               placeholder="your.email@example.com">
+                                        <small class="text-muted">We'll contact you if we need more information (optional)</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Scam Details Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3" style="color: #334155;">📋 Scam Details</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-500">Company Being Impersonated <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="company" required
+                                               placeholder="e.g., Google, Amazon, TCS">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-500">Type of Scam <span class="text-danger">*</span></label>
+                                        <select class="form-select" name="scam_type" required>
+                                            <option value="">-- Select Type --</option>
+                                            <option value="phishing">🎣 Phishing / Fake Domain</option>
+                                            <option value="payment">💰 Asking for Payment</option>
+                                            <option value="credential">🔑 Asking for Credentials/OTP</option>
+                                            <option value="personal_info">👤 Asking for Personal Info</option>
+                                            <option value="false_offer">📄 False Job Offer</option>
+                                            <option value="other">❓ Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-500">Email Subject <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" name="email_subject" required
+                                           placeholder="Subject line of the scam email">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-500">Sender Email Address</label>
+                                    <input type="email" class="form-control" name="sender_email"
+                                           placeholder="Email address of the scammer (if known)">
+                                </div>
+                            </div>
+
+                            <!-- Message Content Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3" style="color: #334155;">💬 Message Content</h6>
+                                <div class="mb-3">
+                                    <label class="form-label fw-500">Email Body / Message <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" name="email_body" rows="6" required
+                                              placeholder="Paste the complete scam message here...&#10;This helps us identify patterns and improve detection"
+                                              minlength="20" maxlength="5000"></textarea>
+                                    <small class="text-muted">Minimum 20 characters</small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-500">Suspicious Links or URLs</label>
+                                    <textarea class="form-control" name="links" rows="3"
+                                              placeholder="List any suspicious links found (one per line)&#10;E.g., https://malicious-site.com&#10;http://tinyurl.com/xyz123"
+                                              maxlength="2000"></textarea>
+                                    <small class="text-muted">Optional - helps us track phishing campaigns</small>
+                                </div>
+                            </div>
+
+                            <!-- Impact Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3" style="color: #334155;">⚠️ Impact Assessment</h6>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" name="reported_authorities" id="reported">
+                                    <label class="form-check-label" for="reported">
+                                        ✅ I've reported this to cybercrime authorities / police
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="victim_of_loss" id="loss">
+                                    <label class="form-check-label" for="loss">
+                                        ❌ I lost money or sensitive information
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Important Notice -->
+                            <div class="alert shadow" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(239, 68, 68, 0.1)); border-left: 4px solid #f97316; border-top: none; border-right: none; border-bottom: none;">
+                                <h6 class="mb-2"><i class="fas fa-exclamation-triangle"></i> <strong>⚠️ Important Actions</strong></h6>
+                                <ul class="mb-0 small">
+                                    <li><strong>Lost Money?</strong> Immediately contact your bank and file a cybercrime complaint</li>
+                                    <li><strong>Personal Data Compromised?</strong> Change passwords for important accounts</li>
+                                    <li><strong>Help Lines:</strong> India: 1800-11-1700 | US: ic3.gov</li>
+                                    <li><strong>DO NOT</strong> engage further with the scammer</li>
+                                </ul>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-lg w-100 fw-bold" 
+                                    style="background: linear-gradient(135deg, #ef4444, #f97316); color: white; border: none; padding: 0.75rem 1.5rem;">
+                                <i class="fas fa-paper-plane"></i> Submit Report & Help Others
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div class="row g-3 mb-5">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg h-100">
+                            <div class="card-header" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white;">
+                                <h6 class="mb-0"><i class="fas fa-globe"></i> Cybercrime Reporting</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="mb-3">
+                                    <h6 class="small mb-2">🇮🇳 India</h6>
+                                    <a href="https://cybercrime.gov.in" target="_blank" class="d-block text-primary text-decoration-none small">
+                                        <i class="fas fa-external-link-alt"></i> cybercrime.gov.in
+                                    </a>
+                                    <p class="small text-muted mb-0">National Cybercrime Portal</p>
+                                </div>
+                                <div class="mb-3">
+                                    <h6 class="small mb-2">🇺🇸 United States</h6>
+                                    <a href="https://reportfraud.ftc.gov" target="_blank" class="d-block text-primary text-decoration-none small">
+                                        <i class="fas fa-external-link-alt"></i> reportfraud.ftc.gov
+                                    </a>
+                                    <p class="small text-muted mb-0">FTC Internet Crime Complaint</p>
+                                </div>
+                                <div class="mb-0">
+                                    <h6 class="small mb-2">🇬🇧 United Kingdom</h6>
+                                    <a href="https://www.actionfraud.police.uk" target="_blank" class="d-block text-primary text-decoration-none small">
+                                        <i class="fas fa-external-link-alt"></i> Action Fraud
+                                    </a>
+                                    <p class="small text-muted mb-0">UK Fraud Reporting</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card shadow-lg h-100">
+                            <div class="card-header" style="background: linear-gradient(135deg, #10b981, #06b6d4); color: white;">
+                                <h6 class="mb-0"><i class="fas fa-phone"></i> Emergency Help Lines</h6>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="mb-3 p-3" style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; border-radius: 6px;">
+                                    <p class="small mb-0"><strong>🇮🇳 India Cybercrime Help</strong></p>
+                                    <p class="small text-primary fw-bold mb-0">1800-11-1700</p>
+                                </div>
+                                
+                                <div class="mb-3 p-3" style="background: rgba(59, 130, 246, 0.05); border-left: 3px solid #3b82f6; border-radius: 6px;">
+                                    <p class="small mb-0"><strong>🇺🇸 FBI Internet Crime</strong></p>
+                                    <p class="small text-primary fw-bold mb-0">ic3.gov</p>
+                                </div>
+                                
+                                <div class="p-3" style="background: rgba(168, 85, 247, 0.05); border-left: 3px solid #a855f7; border-radius: 6px;">
+                                    <p class="small mb-0"><strong>24/7 Support</strong></p>
+                                    <a href="mailto:support@offershield.ai" class="small text-primary fw-bold text-decoration-none">support@offershield.ai</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Notice -->
+                <div class="alert shadow" style="background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-top: none; border-right: none; border-bottom: none;">
+                    <small>
+                        <i class="fas fa-lock"></i> <strong>Privacy & Security:</strong> All reports are encrypted and stored securely. 
+                        We never share your personal information with third parties. Your identity can be kept confidential if requested.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('reportForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+        
+        // Add timestamps
+        data.reported_at = new Date().toISOString();
+        
+        fetch('/api/report-scam', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                const successAlert = document.createElement('div');
+                successAlert.className = 'alert alert-success shadow';
+                successAlert.style.cssText = 'background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)); border-left: 4px solid #10b981; margin-bottom: 1rem;';
+                successAlert.innerHTML = `
+                    <h6 class="mb-2"><i class="fas fa-check-circle"></i> Report Submitted Successfully!</h6>
+                    <p class="small mb-2">Thank you for helping protect job seekers worldwide.</p>
+                    <p class="small mb-0"><strong>Report ID:</strong> ${data.report_id}</p>
+                `;
+                
+                // Insert at top and scroll
+                document.querySelector('.card').parentElement.insertBefore(successAlert, document.querySelector('.card'));
+                window.scrollTo(0, 0);
+                
+                // Reset form
+                document.getElementById('reportForm').reset();
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => successAlert.remove(), 5000);
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error submitting report. Please check your internet connection and try again.');
+        });
+    });
+</script>
+{% endblock %}

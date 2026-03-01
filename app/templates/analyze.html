@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Offer - OfferShield AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="row">
+        <!-- Quick Tips Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-lightbulb" style="color: #f59e0b;"></i> 💡 Quick Tips</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="small" style="list-style: none; padding: 0;">
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i> 
+                            <span>Check sender's email domain</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                            <span>Look for spelling mistakes</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                            <span>Verify urgency language</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                            <span>Check for payment requests</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                            <span>Verify links before clicking</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                            <span>Request official offer letter</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Red Flags Card -->
+            <div class="card shadow mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> 🚨 Red Flags</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="small" style="list-style: none; padding: 0;">
+                        <li class="mb-2"><span class="badge bg-danger">Payment Upfront</span></li>
+                        <li class="mb-2"><span class="badge bg-danger">Request OTP/Password</span></li>
+                        <li class="mb-2"><span class="badge bg-warning">Domain Mismatch</span></li>
+                        <li class="mb-2"><span class="badge bg-warning">URL Shortener</span></li>
+                        <li class="mb-2"><span class="badge bg-warning">Urgent Language</span></li>
+                        <li><span class="badge bg-warning">Spelling Errors</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Analysis Form -->
+        <div class="col-lg-9">
+            <div class="card shadow-lg">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="fas fa-search"></i> 🔍 Analyze Job Offer</h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Input Tabs -->
+                    <ul class="nav nav-tabs mb-4" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="email-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#email-content" type="button" role="tab">
+                                <i class="fas fa-envelope"></i> Email
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="whatsapp-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#whatsapp-content" type="button" role="tab">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="direct-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#direct-content" type="button" role="tab">
+                                <i class="fas fa-file-alt"></i> Direct Text
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="email-content">
+                            <form id="emailForm">
+                                <textarea class="form-control offer-input" id="emailText" 
+                                         placeholder="📧 Paste the complete email here (subject + body)..." 
+                                         rows="10" minlength="20" maxlength="10000" required></textarea>
+                                <small class="text-muted d-block mt-2">✏️ Must be at least 20 characters</small>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="whatsapp-content">
+                            <form id="whatsappForm">
+                                <textarea class="form-control offer-input" id="whatsappText" 
+                                         placeholder="💬 Paste the WhatsApp conversation here..." 
+                                         rows="10" minlength="20" maxlength="10000" required></textarea>
+                                <small class="text-muted d-block mt-2">✏️ Include all messages from the conversation</small>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="direct-content">
+                            <form id="directForm">
+                                <textarea class="form-control offer-input" id="directText" 
+                                         placeholder="📝 Paste the job offer text here..." 
+                                         rows="10" minlength="20" maxlength="10000" required></textarea>
+                                <small class="text-muted d-block mt-2">✏️ Any job offer text or description</small>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Button -->
+                    <div class="mt-4">
+                        <button class="btn btn-primary btn-lg w-100" id="analyzeBtn">
+                            <i class="fas fa-magic"></i> Analyze for Scams
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center mt-4" style="display: none;">
+                <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-4 text-muted">🔍 Analyzing your offer... Please wait</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsContainer" style="display: none;">
+                <!-- Safety Score Card -->
+                <div class="card shadow-lg mt-4">
+                    <div class="card-body text-center p-5">
+                        <h3 class="mb-4">🛡️ Safety Analysis Result</h3>
+                        
+                        <div class="safety-score-meter">
+                            <div class="progress">
+                                <div id="safetyScoreBar" class="progress-bar" role="progressbar" style="width: 0%;">
+                                    <span id="scoreText" style="font-size: 1.2rem;">0/100</span>
+                                </div>
+                            </div>
+                            <div class="row mt-4 text-center">
+                                <div class="col">
+                                    <small>🟢 Safe</small>
+                                </div>
+                                <div class="col">
+                                    <small>🟡 Warning</small>
+                                </div>
+                                <div class="col">
+                                    <small>🔴 Dangerous</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Risk Level Badge -->
+                        <div class="mt-4">
+                            <span id="riskBadge" class="badge" style="font-size: 1.1rem; padding: 0.8rem 1.5rem;">
+                                Risk Level
+                            </span>
+                        </div>
+
+                        <!-- Main Prediction -->
+                        <div class="mt-5">
+                            <h5>Classification</h5>
+                            <p id="predictionText" class="display-5" style="font-weight: bold; margin-top: 1rem;">
+                                Loading...
+                            </p>
+                            <p id="confidenceText" class="text-muted">Confidence: --</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Factors -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h6 class="mb-0"><i class="fas fa-exclamation-circle"></i> ⚠️ Identified Risk Factors</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="riskFactorsList"></div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="card shadow mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-layer-group"></i> 📊 Detailed Analysis</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <h6><i class="fas fa-envelope" style="color: #3b82f6;"></i> Emails Found</h6>
+                                <div id="emailsList" class="small">No emails found</div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h6><i class="fas fa-link" style="color: #8b5cf6;"></i> URLs Found</h6>
+                                <div id="urlsList" class="small">No URLs found</div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h6><i class="fas fa-biohazard" style="color: #ef4444;"></i> Phishing Keywords</h6>
+                                <div id="keywordsList" class="small">None detected</div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h6><i class="fas fa-shield-alt" style="color: #10b981;"></i> Security Indicators</h6>
+                                <div id="securityList" class="small">
+                                    <p>Analyzing...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card shadow mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-lightbulb"></i> 💡 Recommendations</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="recommendationsList"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-5 d-flex gap-2 flex-wrap">
+                    <button class="btn btn-primary" id="exportBtn">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                    <button class="btn btn-danger" id="reportBtn">
+                        <i class="fas fa-flag"></i> Report as Scam
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i> Analyze Another
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorContainer" class="alert alert-danger mt-4" style="display: none; border-left: 5px solid;">
+                <h6><i class="fas fa-exclamation-triangle"></i> Error during analysis</h6>
+                <p id="errorMessage" class="mb-0"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+{% endblock %}

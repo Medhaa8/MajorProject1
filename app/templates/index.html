@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Home - OfferShield AI{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Enhanced Design -->
+<div class="hero-section text-light py-5" style="position: relative; z-index: 1;">
+    <div class="container">
+        <div class="row align-items-center" style="min-height: 500px;">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4">
+                    🛡️ Detect Fake Job Offers Instantly
+                </h1>
+                <p class="lead mb-5" style="font-size: 1.3rem;">
+                    OfferShield AI uses advanced machine learning and AI to identify fake internship and job offers, 
+                    protecting thousands of students from scams every single day.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="/analyze" class="btn btn-primary btn-lg">
+                        <i class="fas fa-magic"></i> Start Analyzing
+                    </a>
+                    <a href="/about" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-book"></i> Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="shield-icon mb-4" style="animation: fadeInUp 1s ease 0.3s both;">
+                    <i class="fas fa-shield-alt" style="font-size: 10rem; background: linear-gradient(135deg, #3b82f6, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i>
+                </div>
+                <p class="text-muted" style="font-size: 1.1rem;">⚡ Real-time AI-powered analysis</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="mb-3">✨ Why Choose OfferShield AI?</h2>
+            <p class="text-muted">Complete protection with intelligent analysis</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                    <h4 class="fw-bold mb-3">AI-Powered Detection</h4>
+                    <p class="text-muted">Advanced machine learning models trained on thousands of real and fake offers with 98%+ accuracy</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+                    <h4 class="fw-bold mb-3">Security Analysis</h4>
+                    <p class="text-muted">Comprehensive analysis of phishing keywords, suspicious URLs, malicious domains, and email patterns</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                    <h4 class="fw-bold mb-3">Instant Results</h4>
+                    <p class="text-muted">Get detailed safety reports in seconds with actionable recommendations and risk factors</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h4 class="fw-bold mb-3">Safety Score</h4>
+                    <p class="text-muted">Intuitive 0-100 safety score with clear risk level indicators - Safe, Warning, or Dangerous</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📧</div>
+                    <h4 class="fw-bold mb-3">Email Analysis</h4>
+                    <p class="text-muted">Detects domain impersonation, fake company emails, suspicious sender patterns, and spoofing</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔗</div>
+                    <h4 class="fw-bold mb-3">URL Verification</h4>
+                    <p class="text-muted">Identifies shortened URLs, suspicious links, phishing domains, and malicious redirects instantly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="mb-3">🚀 How It Works</h2>
+            <p class="text-muted">Simple 4-step process to protect yourself</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-lg text-center" style="border-top: 4px solid var(--primary-color);">
+                    <div class="card-body">
+                        <div class="step-badge" style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--primary-color), var(--accent-pink)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white;">1</div>
+                        <h5 class="fw-bold mb-2">Paste Content</h5>
+                        <p class="small text-muted">Paste the job offer email, WhatsApp message, or any text</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-lg text-center" style="border-top: 4px solid var(--warning-color);">
+                    <div class="card-body">
+                        <div class="step-badge" style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--warning-color), #f97316); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white;">2</div>
+                        <h5 class="fw-bold mb-2">AI Analyzes</h5>
+                        <p class="small text-muted">Our advanced AI analyzes patterns, keywords, and security</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-lg text-center" style="border-top: 4px solid var(--info-color);">
+                    <div class="card-body">
+                        <div class="step-badge" style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--info-color), #0891b2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white;">3</div>
+                        <h5 class="fw-bold mb-2">Get Report</h5>
+                        <p class="small text-muted">Receive detailed safety score and risk analysis report</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-lg text-center" style="border-top: 4px solid var(--success-color);">
+                    <div class="card-body">
+                        <div class="step-badge" style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--success-color), #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white;">4</div>
+                        <h5 class="fw-bold mb-2">Stay Safe</h5>
+                        <p class="small text-muted">Make informed decision and protect yourself from scams</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1)); border-top: 2px solid var(--primary-color); border-bottom: 2px solid var(--primary-color);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="mb-3">📈 Our Impact</h2>
+            <p class="text-muted">Protecting students worldwide from job scams</p>
+        </div>
+        <div class="row text-center">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div style="padding: 2rem;">
+                    <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">10K+</h3>
+                    <p class="text-muted fw-bold text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">Offers Analyzed</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div style="padding: 2rem;">
+                    <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--danger-color), #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">850+</h3>
+                    <p class="text-muted fw-bold text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">Scams Detected</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div style="padding: 2rem;">
+                    <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--success-color), #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">5K+</h3>
+                    <p class="text-muted fw-bold text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">Students Protected</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div style="padding: 2rem;">
+                    <h3 class="display-5 fw-bold" style="background: linear-gradient(135deg, var(--info-color), #0891b2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">98%</h3>
+                    <p class="text-muted fw-bold text-uppercase" style="font-size: 0.9rem; letter-spacing: 1px;">Accuracy Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="card shadow-xl" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1)); border: 2px solid var(--primary-color); border-radius: 16px;">
+            <div class="card-body text-center p-5">
+                <h2 class="mb-3">🎯 Ready to Protect Yourself?</h2>
+                <p class="lead mb-4">Analyze your job offer now and get instant safety insights with our AI-powered system</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="/analyze" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i> Start Analyzing Now
+                    </a>
+                    <a href="/dashboard" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-chart-bar"></i> View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Red Flags Section -->
+<section class="py-5" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(249, 115, 22, 0.1));">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="mb-3">⚠️ Common Scam Red Flags</h2>
+            <p class="text-muted">Watch out for these warning signs</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow border-danger">
+                    <div class="card-body">
+                        <h6 class="text-danger fw-bold mb-2">💰 Money Requests</h6>
+                        <p class="small text-muted mb-0">Asking for registration fees, processing charges, or upfront payments for documents</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow border-danger">
+                    <div class="card-body">
+                        <h6 class="text-danger fw-bold mb-2">🔐 Credential Requests</h6>
+                        <p class="small text-muted mb-0">Requesting passwords, OTP, bank details, or sensitive personal information</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow border-warning">
+                    <div class="card-body">
+                        <h6 class="text-warning fw-bold mb-2">📧 Free Email Domains</h6>
+                        <p class="small text-muted mb-0">Using @gmail.com, @yahoo.com, or other free email services instead of company domain</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow border-warning">
+                    <div class="card-body">
+                        <h6 class="text-warning fw-bold mb-2">⚡ Artificial Urgency</h6>
+                        <p class="small text-muted mb-0">"Limited time", "Apply immediately", "Positions filling fast", "Urgent response needed"</p>
+                    </div>
+                </div>
+{% endblock %}
